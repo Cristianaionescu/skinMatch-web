@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SkinMatch — Your Personalized Skincare Routine</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#fdf8f3;--blush:#f2e4d8;--rose:#c9816a;--rose-dark:#a5604d;
+  --green:#4a6741;--green-light:#e8ede7;--charcoal:#2c2c2c;--muted:#7a7a7a;
+  --white:#ffffff;--border:#e8ddd4;--shadow:0 4px 24px rgba(0,0,0,0.07);
+}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--charcoal);font-size:16px;line-height:1.6}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;line-height:1.25}
+a{color:inherit;text-decoration:none}
+
+/* NAV */
+nav{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:64px}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--rose-dark);cursor:pointer}
+.nav-links{display:flex;gap:2rem;font-size:.9rem;font-weight:500}
+.nav-links a{color:var(--muted);transition:color .2s;cursor:pointer}
+.nav-links a:hover{color:var(--rose-dark)}
+.nav-cta{background:var(--rose);color:var(--white);padding:.5rem 1.2rem;border-radius:100px;font-size:.88rem;font-weight:600;transition:background .2s;cursor:pointer}
+.nav-cta:hover{background:var(--rose-dark)}
+
+/* PAGES */
+.page{display:none}
+.page.active{display:block}
+
+/* SECTIONS */
+section{padding:80px 5%}
+.section-label{font-size:.8rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--rose);margin-bottom:1rem}
+.section-title{font-size:clamp(1.8rem,3vw,2.6rem);margin-bottom:1rem}
+.section-sub{color:var(--muted);max-width:560px;margin:0 auto 3rem}
+
+/* BUTTONS */
+.btn-primary{background:var(--rose);color:var(--white);padding:.85rem 2rem;border-radius:100px;font-weight:600;font-size:.95rem;transition:background .2s,transform .15s;display:inline-block;cursor:pointer;border:none;font-family:'DM Sans',sans-serif}
+.btn-primary:hover{background:var(--rose-dark);transform:translateY(-1px)}
+.btn-secondary{background:transparent;color:var(--charcoal);padding:.85rem 2rem;border-radius:100px;font-weight:500;font-size:.95rem;border:1.5px solid var(--border);transition:border-color .2s,transform .15s;display:inline-block;cursor:pointer;font-family:'DM Sans',sans-serif}
+.btn-secondary:hover{border-color:var(--rose);transform:translateY(-1px)}
+
+/* HERO */
+#hero{background:linear-gradient(135deg,var(--cream) 0%,var(--blush) 100%);min-height:88vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4rem;padding:80px 5%}
+.hero-tag{display:inline-block;background:var(--green-light);color:var(--green);font-size:.78rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:.4rem 1rem;border-radius:100px;margin-bottom:1.5rem}
+.hero-title{font-size:clamp(2.2rem,4vw,3.4rem);margin-bottom:1.2rem}
+.hero-title em{font-style:italic;color:var(--rose-dark)}
+.hero-sub{color:var(--muted);font-size:1.05rem;margin-bottom:2rem;max-width:480px}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.hero-badges{display:flex;gap:1.5rem;margin-top:2rem;flex-wrap:wrap}
+.hero-badge{font-size:.85rem;color:var(--muted)}
+.hero-badge span{color:var(--green);font-weight:600}
+.hero-card{background:var(--white);border-radius:24px;box-shadow:0 20px 60px rgba(0,0,0,.1);padding:2rem;max-width:380px;margin:auto}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1.5rem}
+.hero-stat{text-align:center}
+.hero-stat strong{display:block;font-size:1.4rem;font-family:'Playfair Display',serif;color:var(--rose-dark)}
+.hero-stat span{font-size:.78rem;color:var(--muted)}
+.hero-product{background:var(--cream);border-radius:12px;padding:1rem;display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+.hero-product-img{width:48px;height:48px;background:var(--blush);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.6rem;color:var(--rose-dark);font-weight:700;text-align:center;line-height:1.2}
+.hero-product-name{font-weight:600;font-size:.9rem}
+.hero-product-sub{font-size:.78rem;color:var(--muted)}
+.hero-status{background:var(--green-light);border-radius:10px;padding:.8rem 1rem;font-size:.82rem;color:var(--green);font-weight:500}
+
+/* HOW */
+#how{background:var(--white);text-align:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;margin-top:3rem}
+.step{background:var(--cream);border-radius:20px;padding:2rem 1.5rem;transition:transform .2s,box-shadow .2s}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.step-num{width:40px;height:40px;border-radius:50%;background:var(--rose);color:var(--white);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;margin:0 auto 1rem}
+.step h3{font-size:1.05rem;margin-bottom:.5rem}
+.step p{font-size:.88rem;color:var(--muted)}
+
+/* VALUES */
+#why{background:var(--cream);text-align:center}
+.values{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;margin-top:2rem}
+.value{background:var(--white);border-radius:16px;padding:1.8rem;text-align:left;border:1px solid var(--border);transition:box-shadow .2s}
+.value:hover{box-shadow:var(--shadow)}
+.value h3{font-size:1rem;margin-bottom:.4rem}
+.value p{font-size:.85rem;color:var(--muted)}
+
+/* TESTIMONIALS */
+#testimonials{background:var(--white);text-align:center}
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:3rem}
+.testimonial{background:var(--cream);border-radius:20px;padding:2rem;text-align:left;border:1px solid var(--border)}
+.testimonial-stars{color:#d4a017;margin-bottom:.8rem;font-size:.95rem}
+.testimonial-text{font-size:.92rem;color:var(--charcoal);margin-bottom:1rem;font-style:italic}
+.testimonial-author strong{display:block;font-size:.88rem}
+.testimonial-author span{font-size:.78rem;color:var(--muted)}
+
+/* CTA STRIP */
+.cta-strip{background:var(--green-light);text-align:center;padding:60px 5%}
+.cta-strip h2{margin-bottom:.8rem;color:var(--green)}
+.cta-strip p{color:var(--muted);margin-bottom:2rem}
+
+/* SHOP */
+#shop{background:var(--white)}
+.shop-header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem}
+.filters-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem;align-items:center}
+.filter-btn{padding:.45rem 1.1rem;border-radius:100px;border:1.5px solid var(--border);background:transparent;font-size:.82rem;font-weight:500;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.filter-btn:hover,.filter-btn.active{background:var(--rose);color:var(--white);border-color:var(--rose)}
+.sort-select{padding:.45rem 1rem;border-radius:100px;border:1.5px solid var(--border);background:var(--white);font-size:.82rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;outline:none;color:var(--charcoal)}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.5rem}
+.product-card{background:var(--cream);border-radius:16px;padding:1.5rem;border:1px solid var(--border);transition:transform .2s,box-shadow .2s;cursor:pointer}
+.product-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.product-badge{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:.25rem .7rem;border-radius:4px;margin-bottom:.8rem}
+.badge-bestseller{background:var(--rose);color:var(--white)}
+.badge-new{background:var(--green);color:var(--white)}
+.badge-popular{background:#f0c060;color:#5a3a00}
+.badge-recommended{background:var(--blush);color:var(--rose-dark)}
+.product-brand{font-size:.72rem;font-weight:600;color:var(--rose);text-transform:uppercase;letter-spacing:1px;margin-bottom:.2rem}
+.product-name{font-weight:600;font-size:.95rem;margin-bottom:.2rem}
+.product-desc{font-size:.8rem;color:var(--muted);margin-bottom:.8rem}
+.product-skin{font-size:.75rem;color:var(--green);font-weight:500;margin-bottom:.6rem}
+.product-stars{font-size:.8rem;color:#d4a017;margin-bottom:.6rem}
+.product-footer{display:flex;align-items:center;justify-content:space-between}
+.product-price{font-weight:700;font-size:1rem;font-family:'Playfair Display',serif;color:var(--rose-dark)}
+.product-link-btn{font-size:.8rem;font-weight:600;color:var(--rose);border:1.5px solid var(--rose);padding:.3rem .8rem;border-radius:100px;transition:all .2s;background:transparent;cursor:pointer;font-family:'DM Sans',sans-serif}
+.product-link-btn:hover{background:var(--rose);color:var(--white)}
+
+/* PRODUCT DETAIL */
+#page-product{display:none}
+#page-product.active{display:block}
+.product-detail-wrap{max-width:900px;margin:0 auto;padding:60px 5%}
+.breadcrumb{font-size:.82rem;color:var(--muted);margin-bottom:2rem}
+.breadcrumb span{color:var(--rose);cursor:pointer}
+.breadcrumb span:hover{text-decoration:underline}
+.product-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;margin-bottom:3rem}
+.product-detail-img{background:var(--blush);border-radius:20px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:.9rem;color:var(--rose-dark);font-weight:600;text-align:center;padding:2rem}
+.product-detail-badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:.3rem .9rem;border-radius:4px;margin-bottom:1rem}
+.product-detail-brand{font-size:.85rem;font-weight:600;color:var(--rose);text-transform:uppercase;letter-spacing:1px;margin-bottom:.4rem}
+.product-detail-name{font-size:1.8rem;font-family:'Playfair Display',serif;margin-bottom:.5rem}
+.product-detail-stars{color:#d4a017;margin-bottom:1rem}
+.product-detail-price{font-size:1.6rem;font-family:'Playfair Display',serif;color:var(--rose-dark);font-weight:600;margin-bottom:1.5rem}
+.product-detail-desc{color:var(--muted);font-size:.95rem;margin-bottom:1.5rem;line-height:1.7}
+.product-specs{display:grid;gap:.5rem;margin-bottom:1.5rem}
+.product-spec{display:flex;gap:1rem;font-size:.88rem;padding:.6rem 0;border-bottom:1px solid var(--border)}
+.product-spec strong{width:130px;flex-shrink:0;color:var(--charcoal)}
+.product-spec span{color:var(--muted)}
+.buy-section{background:var(--cream);border-radius:16px;padding:1.5rem;margin-bottom:2rem}
+.buy-section h4{margin-bottom:1rem;font-size:1rem}
+.buy-option{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0;border-bottom:1px solid var(--border)}
+.buy-option:last-child{border-bottom:none}
+.buy-option-name{font-size:.88rem;font-weight:500}
+.buy-option-type{font-size:.75rem;color:var(--muted)}
+.buy-option-right{display:flex;align-items:center;gap:1rem}
+.buy-option-price{font-weight:700;color:var(--rose-dark);font-family:'Playfair Display',serif}
+.buy-btn{background:var(--rose);color:var(--white);padding:.4rem 1rem;border-radius:100px;font-size:.8rem;font-weight:600;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;transition:background .2s}
+.buy-btn:hover{background:var(--rose-dark)}
+.affiliate-note{font-size:.72rem;color:var(--muted);margin-top:.5rem}
+.product-detail-body h3{font-size:1.15rem;margin:2rem 0 .6rem}
+.product-detail-body p{color:var(--muted);font-size:.92rem;margin-bottom:.8rem;line-height:1.7}
+.ingredients-list{display:flex;flex-direction:column;gap:.5rem;margin-top:.5rem}
+.ingredient-item{background:var(--cream);border-radius:8px;padding:.7rem 1rem;font-size:.85rem}
+.ingredient-item strong{color:var(--charcoal)}
+.ingredient-item span{color:var(--muted)}
+
+/* QUIZ */
+#quiz{background:linear-gradient(135deg,var(--blush),var(--cream));text-align:center}
+.quiz-features{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem}
+.quiz-feature{background:var(--white);border-radius:12px;padding:1rem 1.5rem;font-size:.88rem;border:1px solid var(--border);text-align:left}
+.quiz-feature strong{display:block;font-size:.78rem;color:var(--rose);text-transform:uppercase;letter-spacing:1px;margin-bottom:.2rem}
+.quiz-step-block{max-width:580px;margin:0 auto}
+.quiz-option{background:var(--white);border:1.5px solid var(--border);border-radius:14px;padding:1.2rem;cursor:pointer;font-size:.9rem;transition:all .2s;text-align:left}
+.quiz-option:hover{border-color:var(--rose);background:var(--blush)}
+.quiz-option.selected{border-color:var(--rose);background:var(--blush)}
+.quiz-option strong{display:block;margin-bottom:.2rem}
+.quiz-option small{color:var(--muted);font-size:.8rem}
+.quiz-nav{display:flex;gap:1rem;justify-content:center;margin-top:1.5rem;flex-wrap:wrap}
+.quiz-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:0 auto 1.5rem}
+.quiz-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.8rem;margin:0 auto 1.5rem}
+.progress-bar{width:100%;max-width:580px;margin:0 auto 2.5rem;background:var(--border);border-radius:100px;height:6px}
+.progress-fill{height:6px;border-radius:100px;background:var(--rose);transition:width .4s ease}
+.step-counter{font-size:.82rem;color:var(--muted);margin-bottom:.5rem}
+
+/* RESULTS */
+.routine-item{display:flex;align-items:flex-start;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--border)}
+.routine-item:last-child{border-bottom:none}
+.routine-num{width:28px;height:28px;background:var(--rose);color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;flex-shrink:0}
+.routine-price{margin-left:auto;font-weight:700;font-family:'Playfair Display',serif;color:var(--rose-dark);white-space:nowrap}
+
+/* ABOUT */
+#about{background:var(--cream)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.about-text p{color:var(--muted);margin-bottom:1rem;font-size:.95rem}
+.about-text strong{color:var(--charcoal)}
+.brands-grid{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
+.brand-pill{background:var(--white);border:1px solid var(--border);padding:.4rem 1rem;border-radius:100px;font-size:.82rem;font-weight:500}
+.about-values{display:grid;gap:1rem}
+.about-value{background:var(--white);border-radius:14px;padding:1.2rem 1.5rem;border:1px solid var(--border)}
+.about-value h4{font-size:.95rem;margin-bottom:.3rem}
+.about-value p{font-size:.83rem;color:var(--muted)}
+
+/* GUIDE */
+#guide{background:var(--white)}
+.guide-content{max-width:760px}
+.guide-content h3{font-size:1.15rem;margin:2rem 0 .6rem}
+.guide-content p{color:var(--muted);font-size:.95rem;margin-bottom:.8rem}
+.guide-content ul{padding-left:1.4rem;color:var(--muted);font-size:.95rem}
+.guide-content ul li{margin-bottom:.4rem}
+.guide-content strong{color:var(--charcoal)}
+
+/* NEWSLETTER */
+#newsletter{background:var(--rose-dark);color:var(--white);text-align:center;padding:60px 5%}
+#newsletter h2{color:var(--white);margin-bottom:.8rem}
+#newsletter p{color:rgba(255,255,255,.75);margin-bottom:2rem}
+.newsletter-form{display:flex;gap:.8rem;max-width:440px;margin:0 auto}
+.newsletter-form input{flex:1;padding:.85rem 1.2rem;border-radius:100px;border:none;font-size:.9rem;font-family:'DM Sans',sans-serif;outline:none}
+.newsletter-form button{background:var(--charcoal);color:var(--white);padding:.85rem 1.5rem;border-radius:100px;border:none;font-weight:600;font-size:.9rem;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .2s}
+.newsletter-form button:hover{background:#444}
+.newsletter-badges{display:flex;gap:1.5rem;justify-content:center;margin-top:1rem;flex-wrap:wrap}
+.newsletter-badge{font-size:.8rem;color:rgba(255,255,255,.6)}
+
+/* CONTACT */
+#contact{background:var(--cream)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.faq-item{border-bottom:1px solid var(--border);padding:1.2rem 0;cursor:pointer}
+.faq-q{font-weight:600;font-size:.95rem;display:flex;justify-content:space-between}
+.faq-a{font-size:.88rem;color:var(--muted);margin-top:.6rem;display:none}
+.faq-a.open{display:block}
+.contact-form{display:flex;flex-direction:column;gap:1rem}
+.contact-form input,.contact-form select,.contact-form textarea{padding:.85rem 1.2rem;border:1.5px solid var(--border);border-radius:10px;font-size:.9rem;font-family:'DM Sans',sans-serif;background:var(--white);outline:none;transition:border-color .2s}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:var(--rose)}
+.contact-form textarea{resize:vertical;min-height:120px}
+.contact-form button{background:var(--rose);color:var(--white);padding:.85rem;border-radius:100px;border:none;font-weight:600;font-size:.95rem;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .2s}
+.contact-form button:hover{background:var(--rose-dark)}
+.contact-info{display:flex;flex-direction:column;gap:1rem;margin-top:1.5rem}
+.contact-info-item{display:flex;gap:.8rem;align-items:flex-start}
+.contact-info-item .icon{width:36px;height:36px;background:var(--blush);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0;font-weight:700;color:var(--rose-dark)}
+.contact-info-item strong{display:block;font-size:.88rem}
+.contact-info-item span{font-size:.8rem;color:var(--muted)}
+
+/* FOOTER */
+footer{background:var(--charcoal);color:rgba(255,255,255,.7);padding:60px 5% 30px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:3rem;margin-bottom:3rem}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--white);margin-bottom:.8rem}
+.footer-desc{font-size:.85rem;line-height:1.7}
+.footer-col h4{color:var(--white);font-size:.85rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:1rem;font-family:'DM Sans',sans-serif}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.footer-col ul li a{font-size:.85rem;color:rgba(255,255,255,.6);transition:color .2s;cursor:pointer}
+.footer-col ul li a:hover{color:var(--white)}
+.footer-newsletter input{width:100%;padding:.7rem 1rem;border-radius:8px;border:none;font-size:.85rem;margin-bottom:.6rem;font-family:'DM Sans',sans-serif}
+.footer-newsletter button{width:100%;padding:.7rem;border-radius:8px;border:none;background:var(--rose);color:var(--white);font-weight:600;font-size:.85rem;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .2s}
+.footer-newsletter button:hover{background:var(--rose-dark)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-bottom p{font-size:.82rem}
+.footer-socials{display:flex;gap:1rem}
+.footer-socials a{font-size:.82rem;color:rgba(255,255,255,.5);transition:color .2s;cursor:pointer}
+.footer-socials a:hover{color:var(--white)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  #hero{grid-template-columns:1fr}.hero-card{display:none}
+  .about-grid,.contact-grid,.product-detail-grid{grid-template-columns:1fr;gap:2rem}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .quiz-grid-2{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .nav-links{display:none}
+  .footer-grid{grid-template-columns:1fr}
+  .newsletter-form{flex-direction:column}
+  .quiz-grid-3{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">SkinMatch</div>
+  <div class="nav-links">
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('about')">About</a>
+    <a onclick="showPage('quiz')">Skin Quiz</a>
+    <a onclick="showPage('shop')">Shop</a>
+    <a onclick="showPage('contact')">Contact</a>
+  </div>
+  <div class="nav-cta" onclick="showPage('quiz')">Take the Quiz</div>
+</nav>
+
+<!-- ═══ HOME ═══ -->
+<div id="page-home" class="page">
+
+  <section id="hero">
+    <div>
+      <div class="hero-tag">Free · No sign-up · 2 minutes</div>
+      <h1 class="hero-title">Find the <em>perfect</em><br>skincare routine for you</h1>
+      <p class="hero-sub">Answer 5 questions. Get a personalized routine with the best French pharmacy brands — built for expats, exchange students, and travelers.</p>
+      <div class="hero-btns">
+        <div class="btn-primary" onclick="showPage('quiz')">Take my Skin Quiz</div>
+        <div class="btn-secondary" onclick="showPage('shop')">Browse products</div>
+      </div>
+      <div class="hero-badges">
+        <div class="hero-badge"><span>✓</span> Free</div>
+        <div class="hero-badge"><span>✓</span> No sign-up</div>
+        <div class="hero-badge"><span>✓</span> Instant results</div>
+      </div>
+    </div>
+    <div>
+      <div class="hero-card">
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>12K+</strong><span>Users</span></div>
+          <div class="hero-stat"><strong>100+</strong><span>Products</span></div>
+          <div class="hero-stat"><strong>4.8</strong><span>Rating</span></div>
+        </div>
+        <div class="hero-product">
+          <div class="hero-product-img">Bioderma<br>Sensibio</div>
+          <div>
+            <div class="hero-product-name">Bioderma Sensibio H2O</div>
+            <div class="hero-product-sub">8.90 EUR · Sensitive skin</div>
+          </div>
+        </div>
+        <div class="hero-status">Morning routine created · 3 products selected · Sensitive skin</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" style="background:var(--white);text-align:center">
+    <div class="section-label">How it works</div>
+    <h2 class="section-title">4 simple steps to your ideal routine</h2>
+    <p class="section-sub">No confusing labels, no language barriers — just the right products for your skin.</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">01</div><h3>Answer the Quiz</h3><p>5 questions about your skin type, concerns, and budget</p></div>
+      <div class="step"><div class="step-num">02</div><h3>Personalized Analysis</h3><p>Our algorithm selects the best products for your profile</p></div>
+      <div class="step"><div class="step-num">03</div><h3>Get Your Routine</h3><p>Morning and evening, with the top French pharmacy brands</p></div>
+      <div class="step"><div class="step-num">04</div><h3>Shop with Confidence</h3><p>Click and buy from our certified partner stores</p></div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem"><div class="btn-primary" onclick="showPage('quiz')" style="display:inline-block">Start my quiz</div></div>
+  </section>
+
+  <section style="background:var(--cream)">
+    <div class="section-label">Recommended right now</div>
+    <h2 class="section-title" style="text-align:center">Our top picks</h2>
+    <p class="section-sub" style="text-align:center">Selected for their effectiveness and value for money</p>
+    <div class="products-grid" id="featured-grid"></div>
+    <div style="text-align:center;margin-top:2.5rem"><div class="btn-secondary" onclick="showPage('shop')" style="display:inline-block">View all products</div></div>
+  </section>
+
+  <section id="why">
+    <div class="section-label">Why choose us</div>
+    <h2 class="section-title" style="text-align:center">Built for people new to France</h2>
+    <p class="section-sub" style="text-align:center">SkinMatch was born from a simple observation: finding the right products in France shouldn't be complicated.</p>
+    <div class="values">
+      <div class="value"><h3>True Personalization</h3><p>Every routine is unique, based on your exact profile and skin type.</p></div>
+      <div class="value"><h3>Pharmacy Brands</h3><p>Bioderma, Avène, La Roche-Posay, Vichy and more — trusted by dermatologists.</p></div>
+      <div class="value"><h3>Budget-Friendly</h3><p>Options for every budget, from essentials to premium routines.</p></div>
+      <div class="value"><h3>Made for Expats</h3><p>Clear navigation, explained in plain English for those new to French pharmacies.</p></div>
+      <div class="value"><h3>Results in 2 Minutes</h3><p>Fast quiz, instant results, no account required.</p></div>
+      <div class="value"><h3>Evolving Routine</h3><p>Redo the quiz each season as your skin changes.</p></div>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <div class="section-label">Community love</div>
+    <h2 class="section-title" style="text-align:center">What our users say</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"I was completely lost in French pharmacies. SkinMatch gave me a routine in 2 minutes that I have been using for 3 months!"</p><div class="testimonial-author"><strong>Amara K.</strong><span>Dakar to Lyon · Mixed skin</span></div></div>
+      <div class="testimonial"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"As a Korean exchange student, I had no idea about French brands. Now my skin has never looked better!"</p><div class="testimonial-author"><strong>Joon-Ho P.</strong><span>Seoul to Paris · Acne-prone skin</span></div></div>
+      <div class="testimonial"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"Simple, fast, and the recommended products are genuinely affordable. Exactly what I needed as a student!"</p><div class="testimonial-author"><strong>Sofia M.</strong><span>Buenos Aires to Bordeaux · Dry skin</span></div></div>
+    </div>
+  </section>
+
+  <div class="cta-strip">
+    <h2>Ready to find your ideal routine?</h2>
+    <p>Free · No account needed · Instant results</p>
+    <div class="btn-primary" onclick="showPage('quiz')" style="display:inline-block;background:var(--green)">Start the Quiz</div>
+  </div>
+
+</div><!-- /home -->
+
+<!-- ═══ SHOP ═══ -->
+<div id="page-shop" class="page">
+  <section id="shop" style="padding-top:60px">
+    <div class="shop-header">
+      <div>
+        <div class="section-label">All Products</div>
+        <h2 class="section-title">Our Full Range</h2>
+        <p style="color:var(--muted);font-size:.9rem">The best dermatological brands from French pharmacies</p>
+      </div>
+      <div style="font-size:.85rem;color:var(--muted)" id="product-count">Loading products...</div>
+    </div>
+
+    <div class="filters-row" id="type-filters">
+      <strong style="font-size:.82rem;color:var(--muted);margin-right:.3rem">Skin type:</strong>
+      <button class="filter-btn active" onclick="setType('all',this)">All</button>
+      <button class="filter-btn" onclick="setType('dry',this)">Dry</button>
+      <button class="filter-btn" onclick="setType('oily',this)">Oily</button>
+      <button class="filter-btn" onclick="setType('mixed',this)">Combination</button>
+      <button class="filter-btn" onclick="setType('sensitive',this)">Sensitive</button>
+    </div>
+    <div class="filters-row" id="cat-filters">
+      <strong style="font-size:.82rem;color:var(--muted);margin-right:.3rem">Category:</strong>
+      <button class="filter-btn active" onclick="setCat('all',this)">All</button>
+      <button class="filter-btn" onclick="setCat('cleanser',this)">Cleansers</button>
+      <button class="filter-btn" onclick="setCat('moisturizer',this)">Moisturizers</button>
+      <button class="filter-btn" onclick="setCat('serum',this)">Serums</button>
+      <button class="filter-btn" onclick="setCat('toner',this)">Toners</button>
+      <button class="filter-btn" onclick="setCat('sunscreen',this)">Sunscreen</button>
+      <button class="filter-btn" onclick="setCat('treatment',this)">Treatments</button>
+      <button class="filter-btn" onclick="setCat('eye',this)">Eye Care</button>
+      <button class="filter-btn" onclick="setCat('makeup-remover',this)">Makeup Removers</button>
+    </div>
+    <div class="filters-row">
+      <strong style="font-size:.82rem;color:var(--muted);margin-right:.3rem">Sort by:</strong>
+      <button class="filter-btn active" onclick="setSort('featured',this)">Featured</button>
+      <button class="filter-btn" onclick="setSort('bestseller',this)">Bestsellers</button>
+      <button class="filter-btn" onclick="setSort('price-asc',this)">Price: Low to High</button>
+      <button class="filter-btn" onclick="setSort('price-desc',this)">Price: High to Low</button>
+    </div>
+
+    <div class="products-grid" id="products-grid"></div>
+  </section>
+</div><!-- /shop -->
+
+<!-- ═══ PRODUCT DETAIL ═══ -->
+<div id="page-product" class="page">
+  <div class="product-detail-wrap">
+    <div class="breadcrumb">
+      <span onclick="showPage('home')">Home</span> &rsaquo;
+      <span onclick="showPage('shop')">Shop</span> &rsaquo;
+      <span id="breadcrumb-cat"></span> &rsaquo;
+      <span id="breadcrumb-name"></span>
+    </div>
+    <div class="product-detail-grid">
+      <div class="product-detail-img" id="detail-img"></div>
+      <div>
+        <div class="product-detail-badge" id="detail-badge"></div>
+        <div class="product-detail-brand" id="detail-brand"></div>
+        <div class="product-detail-name" id="detail-name"></div>
+        <div class="product-detail-stars" id="detail-stars"></div>
+        <div class="product-detail-price" id="detail-price"></div>
+        <p class="product-detail-desc" id="detail-desc"></p>
+        <div class="product-specs" id="detail-specs"></div>
+        <div class="buy-section">
+          <h4>Where to buy</h4>
+          <div class="buy-option"><div><div class="buy-option-name">Pharmacie Lafayette</div><div class="buy-option-type">Online</div></div><div class="buy-option-right"><span class="buy-option-price" id="buy-price-1"></span><button class="buy-btn">Buy</button></div></div>
+          <div class="buy-option"><div><div class="buy-option-name">Para-pharma.fr</div><div class="buy-option-type">Online</div></div><div class="buy-option-right"><span class="buy-option-price" id="buy-price-2"></span><button class="buy-btn">Buy</button></div></div>
+          <div class="buy-option"><div><div class="buy-option-name">Your local pharmacy</div><div class="buy-option-type">In-store</div></div><div class="buy-option-right"><span class="buy-option-price">Variable</span><button class="buy-btn">Find</button></div></div>
+          <p class="affiliate-note">Affiliate links — your price stays the same</p>
+        </div>
+      </div>
+    </div>
+    <div class="product-detail-body" id="detail-body"></div>
+    <div style="margin-top:3rem">
+      <h3 style="margin-bottom:1.5rem;font-family:'Playfair Display',serif">You might also like</h3>
+      <div class="products-grid" id="related-grid"></div>
+    </div>
+  </div>
+</div><!-- /product -->
+
+<!-- ═══ QUIZ ═══ -->
+<div id="page-quiz" class="page">
+  <section id="quiz">
+    <div class="section-label">Skin Quiz</div>
+    <h2 class="section-title">Discover Your Personalized Routine</h2>
+    <p class="section-sub">5 questions · 2 minutes · Instant results</p>
+    <div class="quiz-features">
+      <div class="quiz-feature"><strong>Skin analysis</strong>Your type and concerns</div>
+      <div class="quiz-feature"><strong>Top brands</strong>French pharmacy picks</div>
+      <div class="quiz-feature"><strong>Full routine</strong>Morning and evening</div>
+      <div class="quiz-feature"><strong>Budget-adapted</strong>For every budget</div>
+    </div>
+
+    <div class="step-counter" id="step-counter">Step 1 of 5</div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:20%"></div></div>
+
+    <!-- Step 1: Skin Type -->
+    <div id="qs1" class="quiz-step-block">
+      <h3 style="font-size:1.4rem;margin-bottom:.5rem">What is your skin type?</h3>
+      <p style="color:var(--muted);margin-bottom:2rem">Be honest — there are no wrong answers!</p>
+      <div class="quiz-grid-2">
+        <div class="quiz-option" onclick="selectOpt(this,'skin','dry')"><strong>Dry</strong><small>Tightness, flaking, discomfort</small></div>
+        <div class="quiz-option" onclick="selectOpt(this,'skin','oily')"><strong>Oily</strong><small>Shine, enlarged pores, breakouts</small></div>
+        <div class="quiz-option" onclick="selectOpt(this,'skin','mixed')"><strong>Combination</strong><small>Oily T-zone, dry cheeks</small></div>
+        <div class="quiz-option" onclick="selectOpt(this,'skin','sensitive')"><strong>Sensitive</strong><small>Redness, reactions to products</small></div>
+      </div>
+      <div class="quiz-nav"><div class="btn-primary" onclick="goStep(2)">Next</div></div>
+    </div>
+
+    <!-- Step 2: Concerns -->
+    <div id="qs2" class="quiz-step-block" style="display:none">
+      <h3 style="font-size:1.4rem;margin-bottom:.5rem">What are your main concerns?</h3>
+      <p style="color:var(--muted);margin-bottom:2rem">You can select multiple answers</p>
+      <div class="quiz-grid-2">
+        <div class="quiz-option" onclick="this.classList.toggle('selected')"><strong>Acne / Breakouts</strong></div>
+        <div class="quiz-option" onclick="this.classList.toggle('selected')"><strong>Dryness</strong></div>
+        <div class="quiz-option" onclick="this.classList.toggle('selected')"><strong>Dull complexion</strong></div>
+        <div class="quiz-option" onclick="this.classList.toggle('selected')"><strong>Enlarged pores</strong></div>
+        <div class="quiz-option" onclick="this.classList.toggle('selected')"><strong>Redness</strong></div>
+        <div class="quiz-option" onclick="this.classList.toggle('selected')"><strong>Anti-aging</strong></div>
+        <div class="quiz-option" onclick="this.classList.toggle('selected')"><strong>Dark circles</strong></div>
+        <div class="quiz-option" onclick="this.classList.toggle('selected')"><strong>No specific concern</strong></div>
+      </div>
+      <div class="quiz-nav"><div class="btn-secondary" onclick="goStep(1)">Back</div><div class="btn-primary" onclick="goStep(3)">Next</div></div>
+    </div>
+
+    <!-- Step 3: Makeup -->
+    <div id="qs3" class="quiz-step-block" style="display:none">
+      <h3 style="font-size:1.4rem;margin-bottom:.5rem">Do you wear makeup?</h3>
+      <p style="color:var(--muted);margin-bottom:2rem">This helps us recommend the right cleanser for your evening routine</p>
+      <div class="quiz-grid-2" style="max-width:400px;margin:0 auto 1.5rem">
+        <div class="quiz-option" onclick="selectOpt(this,'makeup','yes')"><strong>Yes</strong><small>Foundation, mascara, etc.</small></div>
+        <div class="quiz-option" onclick="selectOpt(this,'makeup','no')"><strong>No</strong><small>Little to no makeup</small></div>
+      </div>
+      <div class="quiz-nav"><div class="btn-secondary" onclick="goStep(2)">Back</div><div class="btn-primary" onclick="goStep(4)">Next</div></div>
+    </div>
+
+    <!-- Step 4: Budget -->
+    <div id="qs4" class="quiz-step-block" style="display:none">
+      <h3 style="font-size:1.4rem;margin-bottom:.5rem">What is your monthly budget?</h3>
+      <p style="color:var(--muted);margin-bottom:2rem">For your full routine (morning and evening)</p>
+      <div class="quiz-grid-2">
+        <div class="quiz-option" onclick="selectOpt(this,'budget','low')"><strong>Under 20 EUR</strong><small>The essentials, affordable</small></div>
+        <div class="quiz-option" onclick="selectOpt(this,'budget','mid')"><strong>20 EUR to 50 EUR</strong><small>Good value for money</small></div>
+        <div class="quiz-option" onclick="selectOpt(this,'budget','high')"><strong>50 EUR to 100 EUR</strong><small>Complete and effective</small></div>
+        <div class="quiz-option" onclick="selectOpt(this,'budget','premium')"><strong>100 EUR+</strong><small>The best of French pharmacy</small></div>
+      </div>
+      <div class="quiz-nav"><div class="btn-secondary" onclick="goStep(3)">Back</div><div class="btn-primary" onclick="goStep(5)">Next</div></div>
+    </div>
+
+    <!-- Step 5: Goal -->
+    <div id="qs5" class="quiz-step-block" style="display:none">
+      <h3 style="font-size:1.4rem;margin-bottom:.5rem">What is your main goal?</h3>
+      <p style="color:var(--muted);margin-bottom:2rem">This helps us prioritize your products</p>
+      <div class="quiz-grid-2">
+        <div class="quiz-option" onclick="selectOpt(this,'goal','glow')"><strong>Radiance and Evenness</strong><small>Luminous, even complexion</small></div>
+        <div class="quiz-option" onclick="selectOpt(this,'goal','protect')"><strong>Protection</strong><small>Protect and prevent aging</small></div>
+        <div class="quiz-option" onclick="selectOpt(this,'goal','target')"><strong>Target a concern</strong><small>Treat acne, redness, dryness</small></div>
+        <div class="quiz-option" onclick="selectOpt(this,'goal','basics')"><strong>Build a base</strong><small>Simple, effective starter routine</small></div>
+      </div>
+      <div class="quiz-nav"><div class="btn-secondary" onclick="goStep(4)">Back</div><div class="btn-primary" onclick="showResults()">See my results</div></div>
+    </div>
+
+    <!-- Results -->
+    <div id="quiz-results" style="display:none;max-width:720px;margin:0 auto">
+      <h2 style="margin-bottom:.5rem">Your routine is ready!</h2>
+      <p style="color:var(--muted);margin-bottom:2rem" id="results-summary">Based on your profile</p>
+
+      <div style="background:var(--white);border-radius:20px;padding:2rem;margin-bottom:1.5rem;border:1px solid var(--border)">
+        <h3 style="margin-bottom:1.5rem;color:var(--rose-dark)">Morning Routine</h3>
+        <div id="morning-routine"></div>
+      </div>
+
+      <div style="background:var(--white);border-radius:20px;padding:2rem;margin-bottom:1.5rem;border:1px solid var(--border)">
+        <h3 style="margin-bottom:1.5rem;color:var(--charcoal)">Evening Routine</h3>
+        <div id="evening-routine"></div>
+      </div>
+
+      <div style="background:var(--green-light);border-radius:16px;padding:1.5rem;margin-bottom:1.5rem">
+        <h4 style="color:var(--green);margin-bottom:.8rem">Where to buy these products?</h4>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap">
+          <div class="btn-primary" style="background:var(--green);font-size:.85rem;padding:.6rem 1.2rem;display:inline-block">Pharmacie Lafayette</div>
+          <div class="btn-primary" style="background:var(--green);font-size:.85rem;padding:.6rem 1.2rem;display:inline-block">Para-pharma.fr</div>
+        </div>
+        <p style="font-size:.75rem;color:var(--muted);margin-top:.8rem">Affiliate links — your price stays the same</p>
+      </div>
+
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <div class="btn-secondary" onclick="showPage('shop')" style="display:inline-block">Browse all products</div>
+        <div class="btn-primary" onclick="restartQuiz()" style="display:inline-block">Retake the Quiz</div>
+      </div>
+    </div>
+
+  </section>
+</div><!-- /quiz -->
+
+<!-- ═══ ABOUT ═══ -->
+<div id="page-about" class="page">
+  <section id="about" style="padding-top:60px">
+    <div class="section-label">Our Story</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <h2 style="margin-bottom:1.2rem">French skincare, finally accessible to everyone</h2>
+        <p>SkinMatch was born from a simple frustration: why is it so hard to find the right skincare products in France when you don't know the brands?</p>
+        <p>French pharmacies are full of dermatological gems — Bioderma, Avène, La Roche-Posay, Vichy… Brands recognized worldwide, accessible on every budget, formulated for every skin type.</p>
+        <p>Yet for an international student arriving in Paris, or a tourist looking for a moisturizer in Lyon — all of this can feel like a maze.</p>
+        <p><strong>SkinMatch was created to solve exactly this.</strong> We are your guide, your trusted advisor, your French pharmacy translator.</p>
+        <p>Our promise: <strong>no more confusion, no more wrong purchases, no more frustration.</strong> Just the right routine, for you.</p>
+        <div class="brands-grid">
+          <span class="brand-pill">Bioderma</span><span class="brand-pill">Avène</span><span class="brand-pill">La Roche-Posay</span><span class="brand-pill">Vichy</span><span class="brand-pill">Uriage</span><span class="brand-pill">Nuxe</span><span class="brand-pill">Embryolisse</span><span class="brand-pill">SVR</span><span class="brand-pill">CeraVe</span><span class="brand-pill">Jonzac</span><span class="brand-pill">Caudalie</span><span class="brand-pill">Payot</span>
+        </div>
+        <p style="font-size:.78rem;margin-top:1rem">SkinMatch is an affiliate service. When you purchase via our links, we receive a small commission — at no extra cost to you.</p>
+      </div>
+      <div class="about-values">
+        <div class="about-value"><h4>Clarity</h4><p>We simplify, we don't complicate. Every recommendation is explained in plain English.</p></div>
+        <div class="about-value"><h4>Trust</h4><p>Only dermatologically tested brands, available in French pharmacies.</p></div>
+        <div class="about-value"><h4>Accessibility</h4><p>Skincare for every budget, every skin type, every background.</p></div>
+        <div class="about-value"><h4>Expat-first</h4><p>Built specifically for those navigating French pharmacy culture for the first time.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="guide" style="padding-top:0">
+    <div class="section-label">Guide · 5 min read</div>
+    <h2 class="section-title">Understanding French Skincare</h2>
+    <div class="guide-content">
+      <h3>Why are French pharmacies so different?</h3>
+      <p>In France, skincare products are not found in supermarkets. French tradition favors the pharmacy for anything skin-related. This is why you'll find brands like Bioderma, Avène, or La Roche-Posay there — little known internationally, but among the best in the world.</p>
+      <h3>Key product categories to know</h3>
+      <ul>
+        <li><strong>Micellar water:</strong> cleanses, removes makeup, and purifies without rinsing. Essential.</li>
+        <li><strong>Toner:</strong> balances skin pH and prepares skin for the next steps</li>
+        <li><strong>Moisturizer:</strong> basic care, morning and/or evening</li>
+        <li><strong>Serum:</strong> concentrated treatment targeting a specific concern</li>
+        <li><strong>Sunscreen SPF50+:</strong> apply every morning, no exceptions</li>
+        <li><strong>Cleansing gel:</strong> to wash your face morning and evening</li>
+      </ul>
+      <h3>Our final tip</h3>
+      <p>Less is more, especially when starting out. A routine of <strong>3 to 4 well-chosen products</strong> will always be more effective than a collection of 10 poorly matched ones.</p>
+    </div>
+  </section>
+</div><!-- /about -->
+
+<!-- ═══ CONTACT ═══ -->
+<div id="page-contact" class="page">
+  <section id="contact" style="padding-top:60px">
+    <div class="section-label">Help and Support</div>
+    <h2 class="section-title">How can we help you?</h2>
+    <p style="color:var(--muted);margin-bottom:3rem">Our team replies within 24 hours</p>
+    <div class="contact-grid">
+      <div>
+        <h3 style="margin-bottom:1.5rem">Frequently Asked Questions</h3>
+        <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Is the quiz really free? <span>+</span></div><div class="faq-a">Yes, the quiz and recommendations are completely free. We earn a commission when you purchase via our partner links, at no extra cost to you.</div></div>
+        <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Do I need an account? <span>+</span></div><div class="faq-a">No! You can take the quiz and receive your results without registering. Account creation is optional to save your routine.</div></div>
+        <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Are my results personalized? <span>+</span></div><div class="faq-a">Yes. Recommendations are based on your 5 answers and match real products available in French pharmacies.</div></div>
+        <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Do you sell products directly? <span>+</span></div><div class="faq-a">No. SkinMatch is a recommendation service. When you click Buy, you are redirected to our partners where you complete your purchase.</div></div>
+        <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">What is an affiliate link? <span>+</span></div><div class="faq-a">When you buy via our links, we receive a small commission from our partners. Your price does not change.</div></div>
+        <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Can I retake the quiz? <span>+</span></div><div class="faq-a">Absolutely! We recommend retaking the quiz each season as your skin changes.</div></div>
+        <div class="contact-info">
+          <div class="contact-info-item"><div class="icon">@</div><div><strong>hello@skinmatch.fr</strong><span>Reply within 24 hours</span></div></div>
+          <div class="contact-info-item"><div class="icon">H</div><div><strong>Mon – Fri, 9am – 6pm</strong><span>Central European Time</span></div></div>
+          <div class="contact-info-item"><div class="icon">P</div><div><strong>Paris, France</strong><span>Delivery across France</span></div></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin-bottom:1.5rem">Send a Message</h3>
+        <div class="contact-form">
+          <input type="text" placeholder="First name"/>
+          <input type="text" placeholder="Last name"/>
+          <input type="email" placeholder="Email address"/>
+          <select><option>Question about the quiz</option><option>Technical issue</option><option>Partnership</option><option>Press</option><option>Other</option></select>
+          <textarea placeholder="Your message..."></textarea>
+          <button>Send my message</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /contact -->
+
+<!-- NEWSLETTER -->
+<section id="newsletter">
+  <h2>French skincare, without the complications</h2>
+  <p>Weekly tips, new products, pharmacy advice — straight to your inbox</p>
+  <div class="newsletter-form"><input type="email" placeholder="Your email address"/><button>Subscribe</button></div>
+  <div class="newsletter-badges"><span class="newsletter-badge">No spam</span><span class="newsletter-badge">Unsubscribe anytime</span></div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">SkinMatch</div>
+      <p class="footer-desc">Your personalized skincare guide for the best brands in French pharmacies — built for expats, students, and travelers.</p>
+    </div>
+    <div class="footer-col"><h4>Navigation</h4><ul><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('about')">About</a></li><li><a onclick="showPage('quiz')">Skin Quiz</a></li><li><a onclick="showPage('shop')">Shop</a></li><li><a onclick="showPage('contact')">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Products</h4><ul><li><a onclick="setCatAndGo('cleanser')">Cleansers</a></li><li><a onclick="setCatAndGo('moisturizer')">Moisturizers</a></li><li><a onclick="setCatAndGo('serum')">Serums</a></li><li><a onclick="setCatAndGo('sunscreen')">Sunscreen</a></li><li><a onclick="setCatAndGo('toner')">Toners</a></li></ul></div>
+    <div class="footer-col"><h4>Newsletter</h4><div class="footer-newsletter"><input type="email" placeholder="Your email"/><button>Subscribe</button></div></div>
+  </div>
+  <div class="footer-bottom">
+    <p>2025 SkinMatch · All rights reserved · Independent site · Affiliate links</p>
+    <div class="footer-socials"><a>Instagram</a><a>TikTok</a><a>Pinterest</a></div>
+  </div>
+</footer>
+
+<script>
+// ═══════════════════════════════════════
+// PRODUCT DATABASE
+// ═══════════════════════════════════════
+const products = [
+  // CLEANSERS
+  {id:1,brand:"Bioderma",name:"Sensibio H2O 500ml",desc:"The world's best-selling micellar water. Gently cleanses and removes makeup without rinsing.",skin:"sensitive",cat:"cleanser",badge:"bestseller",stars:"4.8",reviews:"2,341",price:8.90,volume:"500ml",skin_label:"Sensitive skin",about:"Sensibio H2O was invented by Bioderma in 1991 and revolutionized makeup removal. Its unique formula — fragrance-free, alcohol-free, paraben-free — respects the skin's ecosystem.",ingredients:[{name:"PEG-6 Caprylic Glycerides",desc:"Gentle micellar agent"},{name:"Mannitol",desc:"Soothing properties"},{name:"Xylitol",desc:"Hydration and protection"}]},
+  {id:2,brand:"Bioderma",name:"Sebium H2O 500ml",desc:"Purifying micellar water specifically formulated for oily and combination skin.",skin:"oily",cat:"cleanser",badge:"bestseller",stars:"4.6",reviews:"1,432",price:8.90,volume:"500ml",skin_label:"Oily skin",about:"Sebium H2O targets excess sebum while maintaining skin balance. Its zinc and copper complex helps regulate sebaceous secretion.",ingredients:[{name:"Zinc Gluconate",desc:"Regulates sebum production"},{name:"Copper Sulfate",desc:"Purifying action"},{name:"Micellar agents",desc:"Gentle cleansing"}]},
+  {id:3,brand:"Avène",name:"Gentle Cleansing Gel 200ml",desc:"Cleanses deeply without stripping moisture. Soap-free formula with thermal water.",skin:"sensitive",cat:"cleanser",badge:"recommended",stars:"4.5",reviews:"712",price:9.50,volume:"200ml",skin_label:"Sensitive skin",about:"Formulated with Avène thermal spring water, this gel cleanser soothes while cleansing. Dermatologist tested and hypoallergenic.",ingredients:[{name:"Avène Thermal Spring Water",desc:"Soothing and anti-irritating"},{name:"Glycerin",desc:"Moisturizing agent"},{name:"Poloxamer",desc:"Gentle cleansing surfactant"}]},
+  {id:4,brand:"La Roche-Posay",name:"Toleriane Hydrating Gentle Cleanser 400ml",desc:"Hydrating face wash for sensitive skin. Preserves the skin's natural moisture barrier.",skin:"sensitive",cat:"cleanser",badge:"new",stars:"4.6",reviews:"433",price:11.90,volume:"400ml",skin_label:"Sensitive skin",about:"The Toleriane range is La Roche-Posay's answer to ultra-sensitive skin. This cleanser is tested under dermatological control and is suitable for reactive skin.",ingredients:[{name:"La Roche-Posay Thermal Water",desc:"Soothing mineral-rich water"},{name:"Ceramide-3",desc:"Strengthens skin barrier"},{name:"Niacinamide",desc:"Reduces redness"}]},
+  {id:5,brand:"Uriage",name:"Thermal Water Micellar Lotion 250ml",desc:"Gentle cleansing for reactive and hypersensitive skin. Isotonic formula.",skin:"sensitive",cat:"cleanser",badge:"recommended",stars:"4.4",reviews:"561",price:8.50,volume:"250ml",skin_label:"Sensitive skin",about:"Uriage's thermal water is naturally isotonic, matching the skin's natural composition. This makes it particularly effective for very reactive skin.",ingredients:[{name:"Uriage Thermal Water",desc:"Isotonic soothing water"},{name:"PEG-6 Caprylic Glycerides",desc:"Micellar agent"},{name:"Allantoin",desc:"Soothing"}]},
+  {id:6,brand:"Avène",name:"Cleanance Gel Cleanser 200ml",desc:"Purifying cleanser for blemish-prone skin. Controls shine and unclogs pores.",skin:"oily",cat:"cleanser",badge:"recommended",stars:"4.5",reviews:"678",price:10.50,volume:"200ml",skin_label:"Oily skin",about:"The Cleanance range targets all aspects of oily skin. This cleanser removes excess sebum without over-drying, thanks to Avène thermal water.",ingredients:[{name:"Monolaurate de Glycerol",desc:"Antibacterial action"},{name:"Avène Thermal Spring Water",desc:"Calms and soothes"},{name:"Hydroxycitric Acid",desc:"Regulates sebum"}]},
+  {id:7,brand:"CeraVe",name:"Hydrating Facial Cleanser 236ml",desc:"Non-foaming cleanser that hydrates as it cleans. With ceramides and hyaluronic acid.",skin:"dry",cat:"cleanser",badge:"bestseller",stars:"4.7",reviews:"1,890",price:12.90,volume:"236ml",skin_label:"Dry skin",about:"CeraVe's hydrating cleanser was developed with dermatologists. Its MVE technology releases ceramides gradually throughout the day for lasting hydration.",ingredients:[{name:"Ceramides 1, 3, 6-II",desc:"Restore skin barrier"},{name:"Hyaluronic Acid",desc:"Attracts moisture"},{name:"Glycerin",desc:"Moisturizing"}]},
+  {id:8,brand:"Vichy",name:"Normaderm Deep Cleansing Gel 200ml",desc:"Purifying daily cleanser for oily, blemish-prone skin. Salicylic acid formula.",skin:"oily",cat:"cleanser",badge:"popular",stars:"4.4",reviews:"543",price:9.90,volume:"200ml",skin_label:"Oily skin",about:"Part of the Normaderm range, one of Vichy's most popular lines for oily skin. Contains salicylic acid to gently exfoliate and unclog pores.",ingredients:[{name:"Salicylic Acid",desc:"Exfoliates and unclogs pores"},{name:"Vichy Volcanic Water",desc:"Strengthens skin"},{name:"Zinc",desc:"Controls sebum"}]},
+
+  // MAKEUP REMOVERS
+  {id:9,brand:"Bioderma",name:"Sensibio H2O 100ml Travel Size",desc:"The iconic micellar water in a travel-friendly size. Perfect for sensitive skin on the go.",skin:"sensitive",cat:"makeup-remover",badge:"bestseller",stars:"4.8",reviews:"891",price:4.50,volume:"100ml",skin_label:"Sensitive skin",about:"The same formula as the original Sensibio H2O in a convenient travel size. Ideal for trips or starting your micellar water routine.",ingredients:[{name:"PEG-6 Caprylic Glycerides",desc:"Gentle micellar agent"},{name:"Mannitol",desc:"Soothing"},{name:"Rhamnose",desc:"Stimulates natural immunity"}]},
+  {id:10,brand:"Nuxe",name:"Huile Prodigieuse Florale Cleansing Oil 150ml",desc:"Luxurious cleansing oil that melts away makeup and impurities. Leaves skin soft and radiant.",skin:"dry",cat:"makeup-remover",badge:"popular",stars:"4.6",reviews:"723",price:19.90,volume:"150ml",skin_label:"Dry skin",about:"A cleansing oil that transforms into a silky milk on contact with water. The floral version adds a light, feminine fragrance to the cleansing ritual.",ingredients:[{name:"Camellia Oil",desc:"Nourishing and protective"},{name:"Sweet Almond Oil",desc:"Softening"},{name:"Rose Flower Water",desc:"Soothing and toning"}]},
+  {id:11,brand:"La Roche-Posay",name:"Micellar Water Ultra 200ml",desc:"Gentle micellar water for sensitive skin, eyes, and face. Removes waterproof makeup.",skin:"sensitive",cat:"makeup-remover",badge:"recommended",stars:"4.5",reviews:"612",price:10.90,volume:"200ml",skin_label:"Sensitive skin",about:"Specifically tested for tolerability on sensitive skin and eyes. Removes waterproof mascara without rubbing.",ingredients:[{name:"La Roche-Posay Thermal Water",desc:"Soothing"},{name:"Micellar agents",desc:"Gentle cleansing"},{name:"Glycerin",desc:"Moisturizing"}]},
+  {id:12,brand:"Garnier",name:"SkinActive Micellar Cleansing Water 400ml",desc:"Waterproof makeup remover and cleanser in one step. No rinsing needed.",skin:"all",cat:"makeup-remover",badge:"popular",stars:"4.3",reviews:"2,104",price:7.50,volume:"400ml",skin_label:"All skin types",about:"One of the most popular drugstore micellar waters in France. Effectively removes waterproof makeup without harsh rubbing.",ingredients:[{name:"Micelles",desc:"Attract impurities"},{name:"Rose Water",desc:"Gently scented and soothing"},{name:"Glycerin",desc:"Moisturizing"}]},
+
+  // TONERS
+  {id:13,brand:"Bioderma",name:"Hydrabio Tonique 250ml",desc:"Alcohol-free toner that refreshes and hydrates. Prepares skin for next skincare steps.",skin:"all",cat:"toner",badge:"recommended",stars:"4.4",reviews:"398",price:10.90,volume:"250ml",skin_label:"All skin types",about:"This toning lotion is the ideal first step after cleansing. It rebalances pH and prepares the skin to absorb serums and moisturizers more effectively.",ingredients:[{name:"Mannitol",desc:"Hydrating sugar"},{name:"Xylose",desc:"Stimulates natural defense"},{name:"Rhamnose",desc:"Anti-aging action"}]},
+  {id:14,brand:"Avène",name:"Thermal Spring Water Spray 150ml",desc:"Pure Avène thermal spring water in a spray. Soothes, softens and refreshes skin instantly.",skin:"sensitive",cat:"toner",badge:"bestseller",stars:"4.7",reviews:"1,872",price:8.00,volume:"150ml",skin_label:"Sensitive skin",about:"The purest form of Avène thermal water — nothing added. Recognized for over 250 years for its soothing properties, it can be used at any time of day to calm irritated skin.",ingredients:[{name:"Avène Thermal Spring Water",desc:"100% pure thermal water"}]},
+  {id:15,brand:"La Roche-Posay",name:"Serozinc Toner Spray 150ml",desc:"Zinc-infused toning water that purifies and tightens pores. Mattifying effect.",skin:"oily",cat:"toner",badge:"popular",stars:"4.5",reviews:"934",price:9.50,volume:"150ml",skin_label:"Oily skin",about:"Originally a hospital-grade product, Serozinc became a cult favorite for oily skin. Its zinc sulfate formula reduces shine and minimizes pores.",ingredients:[{name:"Zinc Sulfate",desc:"Purifying and anti-bacterial"},{name:"La Roche-Posay Thermal Water",desc:"Soothing"},{name:"Sodium Chloride",desc:"Purifying"}]},
+  {id:16,brand:"Vichy",name:"Purete Thermale Toner 200ml",desc:"Pore-refining toner that removes last traces of impurities. Alcohol-free formula.",skin:"mixed",cat:"toner",badge:"recommended",stars:"4.3",reviews:"287",price:11.50,volume:"200ml",skin_label:"Combination skin",about:"The second step in the Purete Thermale cleansing ritual. Removes residual impurities after cleansing and tightens the appearance of pores.",ingredients:[{name:"Vichy Volcanic Water",desc:"Strengthening"},{name:"Glycerin",desc:"Moisturizing"},{name:"Allantoin",desc:"Soothing"}]},
+  {id:17,brand:"Caudalie",name:"Grape Water 75ml",desc:"Organic grape-infused water that calms and softens skin. Anti-irritant properties.",skin:"sensitive",cat:"toner",badge:"new",stars:"4.4",reviews:"156",price:9.00,volume:"75ml",skin_label:"Sensitive skin",about:"Made with pure grape water from Caudalie's vineyards in Bordeaux. Rich in antioxidant polyphenols, it soothes and refreshes while providing anti-inflammatory benefits.",ingredients:[{name:"Organic Grape Water",desc:"Antioxidant-rich"},{name:"Calcium",desc:"Mineral soothing"},{name:"Magnesium",desc:"Calming"}]},
+
+  // MOISTURIZERS
+  {id:18,brand:"Avène",name:"Light Moisturizing Cream 40ml",desc:"Soothing hydration with Avène thermal water. Lightweight, non-greasy texture.",skin:"sensitive",cat:"moisturizer",badge:"recommended",stars:"4.5",reviews:"934",price:12.50,volume:"40ml",skin_label:"Sensitive skin",about:"Formulated with Avène thermal spring water, this light cream provides daily hydration for sensitive skin. Its pre-tocopherol complex protects against free radicals.",ingredients:[{name:"Avène Thermal Spring Water",desc:"Soothing"},{name:"Pre-Tocopherol",desc:"Antioxidant protection"},{name:"Glycerin",desc:"Moisturizing"}]},
+  {id:19,brand:"CeraVe",name:"Moisturizing Cream 177ml",desc:"Rich hydration for dry to very dry skin. With ceramides, hyaluronic acid and MVE technology.",skin:"dry",cat:"moisturizer",badge:"bestseller",stars:"4.7",reviews:"2,087",price:16.90,volume:"177ml",skin_label:"Dry skin",about:"Developed with dermatologists, CeraVe Moisturizing Cream restores and maintains the skin's natural protective barrier. Its patented MVE delivery technology releases moisturizing ingredients 24 hours a day.",ingredients:[{name:"Ceramides 1, 3, 6-II",desc:"Restore and maintain skin barrier"},{name:"Hyaluronic Acid",desc:"Retains skin's natural moisture"},{name:"Glycerin",desc:"Draws moisture to skin"}]},
+  {id:20,brand:"Nuxe",name:"Creme Fraiche de Beaute 30ml",desc:"Deep overnight nourishment for dry and sensitive skin. Soothing and repairing.",skin:"dry",cat:"moisturizer",badge:"recommended",stars:"4.6",reviews:"1,203",price:22.00,volume:"30ml",skin_label:"Dry skin",about:"Nuxe's most iconic moisturizer, inspired by the freshness and richness of cream. Formulated with chicory and gardenia flower extracts, it deeply nourishes and restores skin comfort.",ingredients:[{name:"Chicory Extract",desc:"Biomimetic moisturizing"},{name:"Gardenia Extract",desc:"Soothing"},{name:"Shea Butter",desc:"Nourishing"}]},
+  {id:21,brand:"Embryolisse",name:"Lait-Creme Concentre 75ml",desc:"The legendary all-in-one French moisturizer. Used by makeup artists worldwide.",skin:"all",cat:"moisturizer",badge:"bestseller",stars:"4.7",reviews:"2,654",price:15.90,volume:"75ml",skin_label:"All skin types",about:"Embryolisse Lait-Crème Concentré has been a staple in French pharmacies since 1950. Originally developed for post-surgery skin care, it became a universal moisturizer loved by makeup artists and skincare enthusiasts alike.",ingredients:[{name:"Shea Butter",desc:"Nourishing"},{name:"Beeswax",desc:"Protective"},{name:"Soy Proteins",desc:"Firming and softening"}]},
+  {id:22,brand:"Vichy",name:"Normaderm Anti-Acne Moisturizer 50ml",desc:"Mattifying moisturizer for oily and acne-prone skin. Controls shine all day.",skin:"oily",cat:"moisturizer",badge:"popular",stars:"4.4",reviews:"890",price:14.90,volume:"50ml",skin_label:"Oily skin",about:"Part of the Normaderm range, this moisturizer combines treatment and hydration in one step for oily and blemish-prone skin. Provides 24-hour anti-shine action.",ingredients:[{name:"Salicylic Acid",desc:"Unclogs pores"},{name:"LHA",desc:"Gentle exfoliant"},{name:"Vichy Volcanic Water",desc:"Strengthens skin"}]},
+  {id:23,brand:"La Roche-Posay",name:"Toleriane Double Repair Moisturizer 75ml",desc:"Prebiotic moisturizer that restores and repairs the skin barrier. 48-hour hydration.",skin:"sensitive",cat:"moisturizer",badge:"bestseller",stars:"4.6",reviews:"1,543",price:19.90,volume:"75ml",skin_label:"Sensitive skin",about:"The Double Repair formula combines ceramides with a prebiotic to fortify the skin's microbiome. Clinically tested to reduce skin sensitivity in 4 weeks.",ingredients:[{name:"Ceramides",desc:"Restore skin barrier"},{name:"Prebiotic Thermal Water",desc:"Balances skin microbiome"},{name:"Glycerin",desc:"24-hour hydration"}]},
+  {id:24,brand:"Payot",name:"Hydra 24+ Super Hydrating Cheek Cream",desc:"Intense hydration for dehydrated skin. Moisture-locking complex.",skin:"dry",cat:"moisturizer",badge:"new",stars:"4.3",reviews:"198",price:19.00,volume:"50ml",skin_label:"Dry skin",about:"The Hydra 24+ range was designed for skin that lacks water. This cream delivers instant and lasting hydration thanks to its moisture-locking complex.",ingredients:[{name:"Hyaluronic Acid",desc:"Intense hydration"},{name:"Water-Binding Complex",desc:"Locks in moisture"},{name:"Plant Extracts",desc:"Soothing"}]},
+  {id:25,brand:"SVR",name:"Hydraliane Light Cream 40ml",desc:"Lightweight daily moisturizer for normal to combination skin. Fresh gel-cream texture.",skin:"mixed",cat:"moisturizer",badge:"new",stars:"4.3",reviews:"124",price:13.50,volume:"40ml",skin_label:"Combination skin",about:"SVR's Hydraliane range uses micro-encapsulated hyaluronic acid to deliver hydration throughout the day without heaviness. Perfect for those who dislike rich creams.",ingredients:[{name:"Micro-Encapsulated Hyaluronic Acid",desc:"Progressive hydration"},{name:"Glycerin",desc:"Moisturizing"},{name:"Xylitol",desc:"Prebiotic protection"}]},
+
+  // SERUMS
+  {id:26,brand:"Vichy",name:"Liftactiv B3 Serum 30ml",desc:"Anti-dark spot serum with niacinamide 5%. Visibly reduces spots in 4 weeks.",skin:"mixed",cat:"serum",badge:"popular",stars:"4.5",reviews:"781",price:32.00,volume:"30ml",skin_label:"Combination skin",about:"Powered by 5% niacinamide and Vichy's exclusive Liftactiv complex, this serum targets dark spots, uneven skin tone, and the first signs of aging simultaneously.",ingredients:[{name:"Niacinamide 5%",desc:"Reduces spots and evens tone"},{name:"AHA",desc:"Gentle exfoliation"},{name:"Vichy Volcanic Water",desc:"Strengthens skin"}]},
+  {id:27,brand:"Bioderma",name:"Hydrabio Serum 40ml",desc:"Concentrated hydrating serum. Boosts skin's natural moisturization process.",skin:"all",cat:"serum",badge:"popular",stars:"4.4",reviews:"589",price:24.90,volume:"40ml",skin_label:"All skin types",about:"Hydrabio Serum stimulates the skin's own aquaporins — natural water channels — to deliver and maintain optimal hydration at a cellular level.",ingredients:[{name:"D.E.F.I. Complex",desc:"Activates aquaporins"},{name:"Mannitol",desc:"Hydrating"},{name:"Xylose",desc:"Stimulates natural defenses"}]},
+  {id:28,brand:"Caudalie",name:"Vinoperfect Radiance Serum 30ml",desc:"Reduces dark spots and boosts radiance. Award-winning viniferine formula.",skin:"mixed",cat:"serum",badge:"popular",stars:"4.5",reviews:"1,045",price:39.00,volume:"30ml",skin_label:"Combination skin",about:"Vinoperfect has won over 200 awards worldwide. Its active ingredient Viniferine, extracted from vine sap, is 62 times more effective than vitamin C on dark spots.",ingredients:[{name:"Viniferine",desc:"62x more effective than Vitamin C on spots"},{name:"Grape Seed Extract",desc:"Powerful antioxidant"},{name:"Niacinamide",desc:"Evens skin tone"}]},
+  {id:29,brand:"La Roche-Posay",name:"Pure Vitamin C10 Serum 30ml",desc:"Anti-aging vitamin C serum. Brightens, firms and protects against oxidative stress.",skin:"all",cat:"serum",badge:"recommended",stars:"4.5",reviews:"876",price:29.90,volume:"30ml",skin_label:"All skin types",about:"10% pure vitamin C combined with salicylic acid and neurosensine. The airtight packaging preserves the stability of vitamin C, which is notoriously difficult to formulate.",ingredients:[{name:"Vitamin C 10%",desc:"Brightening and anti-aging"},{name:"Salicylic Acid",desc:"Renewing"},{name:"Neurosensine",desc:"Reduces skin sensitivity"}]},
+  {id:30,brand:"Avène",name:"A-Oxitive Serum 30ml",desc:"Antioxidant serum that protects against environmental stress. Fresh gel texture.",skin:"sensitive",cat:"serum",badge:"new",stars:"4.4",reviews:"312",price:27.50,volume:"30ml",skin_label:"Sensitive skin",about:"A-Oxitive uses a combination of pre-tocopherol (vitamin E precursor) and D-Panthenol to protect sensitive skin from oxidative damage and soothe it simultaneously.",ingredients:[{name:"Pre-Tocopherol",desc:"Vitamin E precursor — antioxidant"},{name:"D-Panthenol",desc:"Soothing and repairing"},{name:"Avène Thermal Spring Water",desc:"Soothing"}]},
+  {id:31,brand:"Uriage",name:"Age Lift Firming Serum 30ml",desc:"Anti-aging firming serum. Reduces wrinkles and improves skin density.",skin:"all",cat:"serum",badge:"recommended",stars:"4.4",reviews:"234",price:34.00,volume:"30ml",skin_label:"All skin types",about:"Age Lift targets the visible signs of aging: wrinkles, loss of firmness, and dull complexion. Its hyaluronic acid complex works at multiple depths of the skin.",ingredients:[{name:"Hyaluronic Acid",desc:"Multi-depth hydration"},{name:"Uriage Thermal Water",desc:"Strengthens skin barrier"},{name:"Retinal",desc:"Stimulates collagen"}]},
+  {id:32,brand:"SVR",name:"[B3] Serum 30ml",desc:"Niacinamide 10% serum for pores, texture, and radiance. Fragrance-free.",skin:"oily",cat:"serum",badge:"new",stars:"4.5",reviews:"445",price:22.00,volume:"30ml",skin_label:"Oily skin",about:"SVR's [B3] serum delivers 10% niacinamide — one of the highest concentrations available — to minimize pores, smooth texture, and boost radiance with no irritation.",ingredients:[{name:"Niacinamide 10%",desc:"Minimizes pores and evens tone"},{name:"Zinc",desc:"Controls sebum"},{name:"Glycerin",desc:"Hydrating"}]},
+  {id:33,brand:"Nuxe",name:"Nuxuriance Ultra Serum 30ml",desc:"Global anti-aging serum. Fights all signs of aging with rare plant extracts.",skin:"dry",cat:"serum",badge:"popular",stars:"4.5",reviews:"367",price:42.00,volume:"30ml",skin_label:"Dry skin",about:"Nuxuriance Ultra is Nuxe's premium anti-aging line. This serum combines 5 rare plant extracts to target wrinkles, loss of firmness, dullness, and dark spots simultaneously.",ingredients:[{name:"Pomegranate Extract",desc:"Anti-aging"},{name:"Dragon Blood",desc:"Regenerating"},{name:"Saharan Rose Extract",desc:"Firming"}]},
+
+  // SUNSCREENS
+  {id:34,brand:"La Roche-Posay",name:"Anthelios SPF50+ Fluid 50ml",desc:"Dermatological sun protection for all skin types. Ultra-light fluid texture.",skin:"all",cat:"sunscreen",badge:"bestseller",stars:"4.8",reviews:"3,102",price:18.90,volume:"50ml",skin_label:"All skin types",about:"Anthelios is the number one sunscreen brand recommended by dermatologists in France. Its Mexoryl SX and XL filters provide broad-spectrum protection against UVA and UVB.",ingredients:[{name:"Mexoryl SX",desc:"Patented UVA filter"},{name:"Mexoryl XL",desc:"Broad-spectrum filter"},{name:"Tinosorb S",desc:"UVB protection"}]},
+  {id:35,brand:"Avène",name:"Mineral Fluid SPF50+ 40ml",desc:"100% mineral sunscreen for sensitive skin. Immediately soothes sun-stressed skin.",skin:"sensitive",cat:"sunscreen",badge:"recommended",stars:"4.5",reviews:"678",price:16.90,volume:"40ml",skin_label:"Sensitive skin",about:"Formulated for hypersensitive and reactive skin, this mineral filter sunscreen is free from chemical UV filters which can irritate sensitive skin.",ingredients:[{name:"Titanium Dioxide",desc:"Physical UV filter"},{name:"Zinc Oxide",desc:"Physical UV filter"},{name:"Avène Thermal Spring Water",desc:"Soothing"}]},
+  {id:36,brand:"Bioderma",name:"Photoderm Max Fluid SPF50+ 40ml",desc:"Very high protection sunscreen for intolerant skin. Photostable formula.",skin:"sensitive",cat:"sunscreen",badge:"popular",stars:"4.6",reviews:"543",price:17.50,volume:"40ml",skin_label:"Sensitive skin",about:"Photoderm Max was developed for sun-intolerant skin. Its patented CELLULAR BIOprotection technology reinforces the skin's natural defense mechanisms against UV radiation.",ingredients:[{name:"Octinoxate",desc:"UVB filter"},{name:"Butyl Methoxydibenzoylmethane",desc:"UVA filter"},{name:"Mexoryl XL",desc:"Broad spectrum"}]},
+  {id:37,brand:"Vichy",name:"Capital Soleil SPF50+ Mattifying Fluid 50ml",desc:"Shine-control sun protection for oily and combination skin. Ultra-fresh texture.",skin:"oily",cat:"sunscreen",badge:"popular",stars:"4.4",reviews:"412",price:16.90,volume:"50ml",skin_label:"Oily skin",about:"Capital Soleil's mattifying formula controls shine for up to 8 hours while providing very high sun protection. No white cast.",ingredients:[{name:"Mexoryl XL",desc:"Broad spectrum protection"},{name:"Silica",desc:"Oil-absorbing mattifying"},{name:"Vichy Volcanic Water",desc:"Strengthens skin"}]},
+  {id:38,brand:"Uriage",name:"Bariésun Invisible Fluid SPF50+ 50ml",desc:"Invisible texture sun protection. No white cast, suitable for all skin tones.",skin:"all",cat:"sunscreen",badge:"recommended",stars:"4.5",reviews:"321",price:15.90,volume:"50ml",skin_label:"All skin types",about:"Bariésun's invisible fluid leaves no white residue, making it ideal for darker skin tones. Enriched with Uriage thermal water for added skin comfort.",ingredients:[{name:"Tinosorb M",desc:"Broad spectrum"},{name:"Uriage Thermal Water",desc:"Strengthening"},{name:"Glycerin",desc:"Moisturizing"}]},
+  {id:39,brand:"La Roche-Posay",name:"Anthelios Tinted Mineral SPF50 45ml",desc:"Tinted mineral sunscreen for an even complexion. SPF50 with skincare benefits.",skin:"sensitive",cat:"sunscreen",badge:"new",stars:"4.6",reviews:"287",price:21.90,volume:"45ml",skin_label:"Sensitive skin",about:"Combining very high sun protection with a light tint, this product replaces foundation for those who prefer a natural look while still protecting their skin.",ingredients:[{name:"Titanium Dioxide",desc:"Physical UV filter + pigment"},{name:"Iron Oxides",desc:"Natural tint"},{name:"La Roche-Posay Thermal Water",desc:"Soothing"}]},
+
+  // TREATMENTS
+  {id:40,brand:"La Roche-Posay",name:"Effaclar Duo+ 40ml",desc:"Anti-blemish treatment, reduces pores. Dermatologist-recommended for acne-prone skin.",skin:"oily",cat:"treatment",badge:"bestseller",stars:"4.7",reviews:"1,876",price:18.90,volume:"40ml",skin_label:"Oily skin",about:"In France, Effaclar Duo+ is the most recommended anti-acne treatment by dermatologists. Its unique formula combines niacinamide, LHA and salicylic acid to tackle acne on all fronts.",ingredients:[{name:"Niacinamide 5.5%",desc:"Reduces pores and evens skin tone"},{name:"LHA",desc:"Gentle exfoliant that clears pores"},{name:"Salicylic Acid",desc:"Penetrates pores to unclog them"}]},
+  {id:41,brand:"La Roche-Posay",name:"Cicaplast Baume B5 100ml",desc:"Soothing and repairing balm for irritated, damaged skin. Barrier-restoring formula.",skin:"sensitive",cat:"treatment",badge:"bestseller",stars:"4.9",reviews:"4,201",price:12.90,volume:"100ml",skin_label:"Sensitive skin",about:"Cicaplast Baume B5 is a multi-purpose repairing balm. Originally designed for post-procedure skin (laser, peeling), it became essential for anyone with dry, irritated or damaged skin.",ingredients:[{name:"Panthenol B5",desc:"Repairing and soothing"},{name:"Madecassoside",desc:"Healing and anti-inflammatory"},{name:"Copper-Zinc-Manganese",desc:"Purifying"}]},
+  {id:42,brand:"SVR",name:"Sebiaclear Active Gel 40ml",desc:"Targets blemishes and tightens pores. Fast-acting formula.",skin:"oily",cat:"treatment",badge:"new",stars:"4.3",reviews:"320",price:13.50,volume:"40ml",skin_label:"Oily skin",about:"SVR's Sebiaclear range is one of the most effective pharmacy lines for acne-prone skin. The Active Gel can be used as a treatment for blemishes or as an all-over moisturizer.",ingredients:[{name:"Azelaic Acid",desc:"Anti-bacterial and brightening"},{name:"Salicylic Acid",desc:"Unclogs pores"},{name:"Zinc",desc:"Regulates sebum"}]},
+  {id:43,brand:"Nuxe",name:"Huile Prodigieuse Multi-Purpose Oil 100ml",desc:"Iconic dry oil for face, body and hair. 7 precious plant oils.",skin:"dry",cat:"treatment",badge:"popular",stars:"4.6",reviews:"1,891",price:28.90,volume:"100ml",skin_label:"Dry skin",about:"Nuxe's bestselling product worldwide. This multi-use dry oil nourishes, repairs and protects. It absorbs quickly without leaving a greasy finish.",ingredients:[{name:"Macadamia Oil",desc:"Rich in essential fatty acids"},{name:"Camellia Oil",desc:"Nourishing and protective"},{name:"Borage Oil",desc:"Regenerating"}]},
+  {id:44,brand:"Avène",name:"Cicalfate+ Restorative Protective Cream 40ml",desc:"Intensive repair cream for damaged and irritated skin. Post-procedure healing.",skin:"sensitive",cat:"treatment",badge:"recommended",stars:"4.7",reviews:"1,234",price:14.90,volume:"40ml",skin_label:"Sensitive skin",about:"Cicalfate+ accelerates skin repair while protecting against contamination. Clinically proven to reduce scar redness and improve texture.",ingredients:[{name:"Sucralfate",desc:"Protective barrier"},{name:"Copper-Zinc",desc:"Purifying"},{name:"Avène Thermal Spring Water",desc:"Soothing"}]},
+  {id:45,brand:"Bioderma",name:"Pigmentbio Night Renewer 50ml",desc:"Overnight dark spot corrector. Exfoliates and renews skin while you sleep.",skin:"all",cat:"treatment",badge:"new",stars:"4.4",reviews:"267",price:29.90,volume:"50ml",skin_label:"All skin types",about:"Pigmentbio Night Renewer combines exfoliating acids and vitamin C derivative to correct hyperpigmentation while sleeping, when skin regeneration is at its peak.",ingredients:[{name:"Vitamin C Glucoside",desc:"Brightening"},{name:"LHA",desc:"Gentle exfoliant"},{name:"Kojic Acid",desc:"Anti-spot"}]},
+
+  // EYE CARE
+  {id:46,brand:"Garnier",name:"Moisture Bomb Eye Cream 15ml",desc:"Hydrating eye cream with hyaluronic acid and caffeine. Reduces puffiness.",skin:"all",cat:"eye",badge:"new",stars:"4.2",reviews:"344",price:9.99,volume:"15ml",skin_label:"All skin types",about:"An accessible entry into eye care. The caffeine helps reduce puffiness and dark circles, while hyaluronic acid hydrates the delicate under-eye area.",ingredients:[{name:"Hyaluronic Acid",desc:"Deep hydration"},{name:"Caffeine",desc:"Reduces puffiness"},{name:"Calendula Extract",desc:"Soothing"}]},
+  {id:47,brand:"La Roche-Posay",name:"Redermic C Eyes 15ml",desc:"Anti-aging vitamin C eye cream. Reduces dark circles and crow's feet.",skin:"all",cat:"eye",badge:"recommended",stars:"4.4",reviews:"412",price:24.00,volume:"15ml",skin_label:"All skin types",about:"Redermic C Eyes combines a stabilized form of vitamin C with caffeine and hyaluronic acid to address the three main eye area concerns: dark circles, puffiness, and fine lines.",ingredients:[{name:"Stabilized Vitamin C",desc:"Brightens dark circles"},{name:"Caffeine",desc:"Reduces puffiness"},{name:"Hyaluronic Acid",desc:"Plumps fine lines"}]},
+  {id:48,brand:"Vichy",name:"Mineral 89 Eyes 15ml",desc:"Fortifying eye concentrate with hyaluronic acid. Strengthens the skin around eyes.",skin:"all",cat:"eye",badge:"popular",stars:"4.5",reviews:"567",price:22.00,volume:"15ml",skin_label:"All skin types",about:"An extension of Vichy's bestselling Mineral 89 serum, specifically formulated for the delicate eye area. The fragrance-free gel formula is safe for contact lens wearers.",ingredients:[{name:"Hyaluronic Acid",desc:"Hydrating"},{name:"Caffeine",desc:"Reduces puffiness"},{name:"Vichy Volcanic Water",desc:"Strengthening"}]},
+  {id:49,brand:"Avène",name:"Ystheal Eye and Lip Contour 15ml",desc:"Anti-aging cream for eye and lip contour. Smooths and firms delicate areas.",skin:"sensitive",cat:"eye",badge:"recommended",stars:"4.3",reviews:"178",price:19.50,volume:"15ml",skin_label:"Sensitive skin",about:"Ystheal uses retinaldehyde — the gentlest form of vitamin A derivative — making it suitable for sensitive skin that cannot tolerate regular retinol.",ingredients:[{name:"Retinaldehyde",desc:"Gentle anti-aging retinoid"},{name:"Avène Thermal Spring Water",desc:"Soothing"},{name:"Glycerin",desc:"Hydrating"}]},
+  {id:50,brand:"Nuxe",name:"Nuxuriance Gold Eyes 15ml",desc:"Revitalizing eye oil-serum. Illuminates and tightens the eye contour.",skin:"dry",cat:"eye",badge:"popular",stars:"4.5",reviews:"289",price:35.00,volume:"15ml",skin_label:"Dry skin",about:"Nuxuriance Gold Eye targets the signs of time around the eye area. Its oil-serum texture is unusual and delivers intense nourishment to the very thin skin around the eyes.",ingredients:[{name:"Golden Cactus Oil",desc:"Nourishing and anti-aging"},{name:"Pomegranate Extract",desc:"Anti-oxidant"},{name:"24K Gold Particles",desc:"Illuminating"}]},
+];
+
+// ═══════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════
+let activeType = 'all';
+let activeCat = 'all';
+let activeSort = 'featured';
+
+// ═══════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(function(p) {
+    p.style.display = 'none';
+    p.classList.remove('active');
+  });
+  var el = document.getElementById('page-' + page);
+  if (el) {
+    el.style.display = 'block';
+    el.classList.add('active');
+  }
+  window.scrollTo(0, 0);
+  if (page === 'shop') renderShop();
+  if (page === 'home') renderFeatured();
+}
+
+function setCatAndGo(cat) {
+  activeCat = cat;
+  showPage('shop');
+}
+
+// ═══════════════════════════════════════
+// SHOP
+// ═══════════════════════════════════════
+function badgeClass(b) {
+  if(b==='bestseller') return 'badge-bestseller';
+  if(b==='new') return 'badge-new';
+  if(b==='popular') return 'badge-popular';
+  return 'badge-recommended';
+}
+function badgeLabel(b) {
+  if(b==='bestseller') return 'Bestseller';
+  if(b==='new') return 'New';
+  if(b==='popular') return 'Popular';
+  return 'Recommended';
+}
+
+function setType(type, btn) {
+  activeType = type;
+  document.querySelectorAll('#type-filters .filter-btn').forEach(function(b){ b.classList.remove('active'); });
+  if(btn) btn.classList.add('active');
+  renderShop();
+}
+function setCat(cat, btn) {
+  activeCat = cat;
+  document.querySelectorAll('#cat-filters .filter-btn').forEach(function(b){ b.classList.remove('active'); });
+  if(btn) btn.classList.add('active');
+  renderShop();
+}
+function setSort(sort, btn) {
+  activeSort = sort;
+  document.querySelectorAll('.filters-row:last-of-type .filter-btn').forEach(function(b){ b.classList.remove('active'); });
+  if(btn) btn.classList.add('active');
+  renderShop();
+}
+
+function getFiltered() {
+  var list = products.filter(function(p) {
+    var typeOk = activeType === 'all' || p.skin === activeType || p.skin === 'all';
+    var catOk = activeCat === 'all' || p.cat === activeCat;
+    return typeOk && catOk;
+  });
+  if(activeSort === 'bestseller') {
+    list = list.filter(function(p){ return p.badge === 'bestseller'; });
+  } else if(activeSort === 'price-asc') {
+    list.sort(function(a,b){ return a.price - b.price; });
+  } else if(activeSort === 'price-desc') {
+    list.sort(function(a,b){ return b.price - a.price; });
+  }
+  return list;
+}
+
+function productCardHTML(p) {
+  var starsNum = parseFloat(p.stars);
+  var starsStr = '';
+  for(var i=1;i<=5;i++){ starsStr += i<=Math.round(starsNum)?'★':'☆'; }
+  return '<div class="product-card" onclick="openProduct('+p.id+')">' +
+    '<div class="product-badge '+badgeClass(p.badge)+'">'+badgeLabel(p.badge)+'</div>' +
+    '<div class="product-brand">'+p.brand+'</div>' +
+    '<div class="product-name">'+p.name+'</div>' +
+    '<div class="product-desc">'+p.desc+'</div>' +
+    '<div class="product-skin">'+p.skin_label+'</div>' +
+    '<div class="product-stars">'+starsStr+' '+p.stars+' ('+p.reviews+')</div>' +
+    '<div class="product-footer"><span class="product-price">'+p.price.toFixed(2)+' EUR</span><button class="product-link-btn">View</button></div>' +
+    '</div>';
+}
+
+function renderShop() {
+  var filtered = getFiltered();
+  var grid = document.getElementById('products-grid');
+  var count = document.getElementById('product-count');
+  if(!grid) return;
+  if(count) count.textContent = filtered.length + ' products found';
+  if(filtered.length === 0) {
+    grid.innerHTML = '<p style="color:var(--muted)">No products found for this filter combination.</p>';
+    return;
+  }
+  grid.innerHTML = filtered.map(productCardHTML).join('');
+}
+
+function renderFeatured() {
+  var featured = products.filter(function(p){ return p.badge === 'bestseller'; }).slice(0,6);
+  var grid = document.getElementById('featured-grid');
+  if(!grid) return;
+  grid.innerHTML = featured.map(productCardHTML).join('');
+}
+
+// ═══════════════════════════════════════
+// PRODUCT DETAIL
+// ═══════════════════════════════════════
+function openProduct(id) {
+  var p = products.find(function(x){ return x.id === id; });
+  if(!p) return;
+
+  document.getElementById('breadcrumb-cat').textContent = p.cat.charAt(0).toUpperCase()+p.cat.slice(1)+'s';
+  document.getElementById('breadcrumb-name').textContent = p.name;
+  document.getElementById('detail-img').textContent = p.brand + '\n' + p.name;
+  document.getElementById('detail-img').style.whiteSpace = 'pre-line';
+
+  var badgeEl = document.getElementById('detail-badge');
+  badgeEl.textContent = badgeLabel(p.badge);
+  badgeEl.className = 'product-detail-badge ' + badgeClass(p.badge);
+
+  document.getElementById('detail-brand').textContent = p.brand;
+  document.getElementById('detail-name').textContent = p.name;
+
+  var starsNum = parseFloat(p.stars);
+  var starsStr = '';
+  for(var i=1;i<=5;i++){ starsStr += i<=Math.round(starsNum)?'★':'☆'; }
+  document.getElementById('detail-stars').textContent = starsStr + ' ' + p.stars + '/5  (' + p.reviews + ' reviews)';
+  document.getElementById('detail-price').textContent = p.price.toFixed(2) + ' EUR';
+  document.getElementById('detail-desc').textContent = p.desc;
+
+  // Price with small discount on 2nd store
+  var p2 = (p.price * 0.96).toFixed(2);
+  document.getElementById('buy-price-1').textContent = p.price.toFixed(2) + ' EUR';
+  document.getElementById('buy-price-2').textContent = p2 + ' EUR';
+
+  // Specs
+  var specsHTML = [
+    ['Brand', p.brand],
+    ['Volume', p.volume],
+    ['Skin type', p.skin_label],
+    ['Rating', p.stars + '/5']
+  ].map(function(s){
+    return '<div class="product-spec"><strong>'+s[0]+'</strong><span>'+s[1]+'</span></div>';
+  }).join('');
+  document.getElementById('detail-specs').innerHTML = specsHTML;
+
+  // Body
+  var ingHTML = '<div class="ingredients-list">' + (p.ingredients||[]).map(function(ing){
+    return '<div class="ingredient-item"><strong>'+ing.name+'</strong> — <span>'+ing.desc+'</span></div>';
+  }).join('') + '</div>';
+  document.getElementById('detail-body').innerHTML =
+    '<h3>About this product</h3><p>' + (p.about||p.desc) + '</p>' +
+    '<h3>Key ingredients</h3>' + ingHTML;
+
+  // Related
+  var related = products.filter(function(x){ return x.id !== id && (x.skin === p.skin || x.cat === p.cat); }).slice(0,4);
+  document.getElementById('related-grid').innerHTML = related.map(productCardHTML).join('');
+
+  showPage('product');
+}
+
+// ═══════════════════════════════════════
+// QUIZ
+// ═══════════════════════════════════════
+var quizAnswers = { skin:'', makeup:'no', budget:'', goal:'' };
+var currentStep = 1;
+var totalSteps = 5;
+
+function selectOpt(el, key, val) {
+  var parent = el.parentElement;
+  parent.querySelectorAll('.quiz-option').forEach(function(o){ o.classList.remove('selected'); });
+  el.classList.add('selected');
+  quizAnswers[key] = val;
+}
+
+function goStep(n) {
+  document.querySelectorAll('.quiz-step-block').forEach(function(s){ s.style.display='none'; });
+  var el = document.getElementById('qs'+n);
+  if(el) el.style.display = 'block';
+  currentStep = n;
+  var pct = Math.round((n/totalSteps)*100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('step-counter').textContent = 'Step ' + n + ' of ' + totalSteps;
+}
+
+function showResults() {
+  document.querySelectorAll('.quiz-step-block').forEach(function(s){ s.style.display='none'; });
+  document.getElementById('quiz-results').style.display = 'block';
+  document.getElementById('progress-fill').style.width = '100%';
+  document.getElementById('step-counter').textContent = 'Your results';
+
+  var skin = quizAnswers.skin || 'sensitive';
+  var makeup = quizAnswers.makeup;
+
+  // Summary
+  var skinLabels = {dry:'Dry skin',oily:'Oily skin',mixed:'Combination skin',sensitive:'Sensitive skin'};
+  document.getElementById('results-summary').textContent =
+    'Based on your profile: ' + (skinLabels[skin]||skin) + ' · ' +
+    (makeup==='yes'?'Wears makeup · ':'') +
+    (quizAnswers.budget==='low'?'Budget under 20 EUR':quizAnswers.budget==='mid'?'Budget 20-50 EUR':quizAnswers.budget==='high'?'Budget 50-100 EUR':'Premium budget');
+
+  // Build routines based on answers
+  var morning = [];
+  var evening = [];
+
+  // Makeup remover / micellar in evening if wears makeup
+  if(makeup === 'yes') {
+    if(skin === 'oily') {
+      evening.push({step:'Makeup Remover', name:'Bioderma Sebium H2O 500ml', note:'Purifying micellar for oily skin', price:'8.90 EUR'});
+    } else if(skin === 'dry') {
+      evening.push({step:'Makeup Remover', name:'Nuxe Huile Prodigieuse Florale Oil 150ml', note:'Nourishing cleansing oil', price:'19.90 EUR'});
+    } else {
+      evening.push({step:'Makeup Remover', name:'Bioderma Sensibio H2O 500ml', note:'Gentle micellar water', price:'8.90 EUR'});
+    }
+  }
+
+  // Cleanser (morning + evening)
+  var cleanser = {dry:'CeraVe Hydrating Facial Cleanser 236ml', oily:'Vichy Normaderm Deep Cleansing Gel 200ml', mixed:'Avène Cleanance Gel Cleanser 200ml', sensitive:'Avène Gentle Cleansing Gel 200ml'}[skin]||'Avène Gentle Cleansing Gel 200ml';
+  var cleanserPrice = {dry:'12.90 EUR', oily:'9.90 EUR', mixed:'10.50 EUR', sensitive:'9.50 EUR'}[skin]||'9.50 EUR';
+  morning.push({step:'Cleanser', name:cleanser, note:'Cleanse your face to start the day', price:cleanserPrice});
+  evening.push({step:'Cleanser', name:cleanser, note:'Remove remaining impurities', price:cleanserPrice});
+
+  // Toner (both)
+  var toner = {dry:'Bioderma Hydrabio Tonique 250ml', oily:'La Roche-Posay Serozinc Toner Spray 150ml', mixed:'Vichy Purete Thermale Toner 200ml', sensitive:'Avène Thermal Spring Water Spray 150ml'}[skin];
+  var tonerPrice = {dry:'10.90 EUR', oily:'9.50 EUR', mixed:'11.50 EUR', sensitive:'8.00 EUR'}[skin]||'9.00 EUR';
+  morning.push({step:'Toner', name:toner, note:'Balance skin pH and prep for next steps', price:tonerPrice});
+  evening.push({step:'Toner', name:toner, note:'Refresh and tone after cleansing', price:tonerPrice});
+
+  // Serum (both optional, shown as step)
+  var serum = {dry:'Nuxe Nuxuriance Ultra Serum 30ml', oily:'SVR [B3] Serum 30ml', mixed:'Caudalie Vinoperfect Radiance Serum 30ml', sensitive:'Avène A-Oxitive Serum 30ml'}[skin];
+  var serumPrice = {dry:'42.00 EUR', oily:'22.00 EUR', mixed:'39.00 EUR', sensitive:'27.50 EUR'}[skin]||'27.50 EUR';
+  morning.push({step:'Serum', name:serum, note:'Targeted treatment for your main concern', price:serumPrice});
+  evening.push({step:'Serum', name:serum, note:'Night-time treatment for skin repair', price:serumPrice});
+
+  // Moisturizer
+  var moist = {dry:'CeraVe Moisturizing Cream 177ml', oily:'Vichy Normaderm Anti-Acne Moisturizer 50ml', mixed:'SVR Hydraliane Light Cream 40ml', sensitive:'Avène Light Moisturizing Cream 40ml'}[skin];
+  var moistPrice = {dry:'16.90 EUR', oily:'14.90 EUR', mixed:'13.50 EUR', sensitive:'12.50 EUR'}[skin]||'12.50 EUR';
+  morning.push({step:'Moisturizer', name:moist, note:'Hydrate and protect your skin', price:moistPrice});
+  evening.push({step:'Night Cream', name:{dry:'Nuxe Creme Fraiche de Beaute 30ml', oily:'Vichy Normaderm Anti-Acne Moisturizer 50ml', mixed:'Embryolisse Lait-Creme Concentre 75ml', sensitive:'La Roche-Posay Toleriane Double Repair 75ml'}[skin]||moist, note:'Nourish and repair skin overnight', price:{dry:'22.00 EUR', oily:'14.90 EUR', mixed:'15.90 EUR', sensitive:'19.90 EUR'}[skin]||moistPrice});
+
+  // Sunscreen (morning only)
+  var spf = {dry:'Avène Mineral Fluid SPF50+ 40ml', oily:'Vichy Capital Soleil SPF50+ Mattifying Fluid 50ml', mixed:'La Roche-Posay Anthelios SPF50+ Fluid 50ml', sensitive:'Bioderma Photoderm Max Fluid SPF50+ 40ml'}[skin];
+  var spfPrice = {dry:'16.90 EUR', oily:'16.90 EUR', mixed:'18.90 EUR', sensitive:'17.50 EUR'}[skin]||'18.90 EUR';
+  morning.push({step:'Sunscreen SPF50+', name:spf, note:'Essential every morning — no exceptions!', price:spfPrice});
+
+  function routineHTML(steps) {
+    return steps.map(function(s, i) {
+      return '<div class="routine-item">' +
+        '<span class="routine-num">'+(i+1)+'</span>' +
+        '<div><strong>'+s.step+'</strong> — '+s.name+'<br><small style="color:var(--muted)">'+s.note+'</small></div>' +
+        '<span class="routine-price">'+s.price+'</span>' +
+        '</div>';
+    }).join('');
+  }
+  document.getElementById('morning-routine').innerHTML = routineHTML(morning);
+  document.getElementById('evening-routine').innerHTML = routineHTML(evening);
+}
+
+function restartQuiz() {
+  quizAnswers = { skin:'', makeup:'no', budget:'', goal:'' };
+  document.getElementById('quiz-results').style.display = 'none';
+  document.querySelectorAll('.quiz-option').forEach(function(o){ o.classList.remove('selected'); });
+  goStep(1);
+}
+
+// ═══════════════════════════════════════
+// FAQ
+// ═══════════════════════════════════════
+function toggleFaq(item) {
+  var answer = item.querySelector('.faq-a');
+  var sign = item.querySelector('.faq-q span');
+  if(answer.classList.contains('open')) {
+    answer.classList.remove('open');
+    if(sign) sign.textContent = '+';
+  } else {
+    answer.classList.add('open');
+    if(sign) sign.textContent = '-';
+  }
+}
+
+// ═══════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════
+window.onload = function() {
+  showPage('home');
+};
+</script>
+
+</body>
+</html>
